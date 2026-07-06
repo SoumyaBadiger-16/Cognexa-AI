@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.vscode/
+.env
+.env.*
+server/logs/
+server/uploads/
+coverage/
+.npm-cache/
+client/dev.err.log
+client/dev.out.log
+.DS_Store
