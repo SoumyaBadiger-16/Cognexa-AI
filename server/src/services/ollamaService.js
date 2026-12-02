@@ -4,7 +4,8 @@ async function post(path, body) {
   const res = await fetch(`${env.ollamaBaseUrl}${path}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(body)
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(6000)
   });
   if (!res.ok) throw new Error(`Ollama ${path} failed`);
   return res.json();

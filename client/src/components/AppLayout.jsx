@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
-import { BrainCircuit, LayoutDashboard, LogOut, Moon, PanelsTopLeft, Sparkles, SunMedium } from 'lucide-react';
+import { BrainCircuit, LayoutDashboard, LogOut, Moon, PanelsTopLeft, ShieldCheck, SunMedium } from 'lucide-react';
 import { useAuthStore } from '../store/authStore.js';
 import { useTheme } from '../theme/ThemeProvider.jsx';
 
@@ -32,21 +32,29 @@ export function AppLayout() {
             <NavLink to="/workspaces" className={({ isActive }) => `btn rounded-full transition-all ${isActive ? 'border-teal-600 bg-teal-50 text-teal-800 shadow-sm dark:border-teal-400 dark:bg-teal-950/50 dark:text-teal-200' : 'hover:border-teal-200 hover:bg-white dark:hover:border-slate-600 dark:hover:bg-slate-700'}`}>
               <PanelsTopLeft className="h-4 w-4" /> Workspaces
             </NavLink>
+            <NavLink to="/trust" className={({ isActive }) => `btn rounded-full transition-all ${isActive ? 'border-teal-600 bg-teal-50 text-teal-800 shadow-sm dark:border-teal-400 dark:bg-teal-950/50 dark:text-teal-200' : 'hover:border-teal-200 hover:bg-white dark:hover:border-slate-600 dark:hover:bg-slate-700'}`}>
+              <ShieldCheck className="h-4 w-4" /> Trust &amp; Safety
+            </NavLink>
           </nav>
           <div className="flex items-center gap-3 text-sm">
             <button type="button" onClick={toggleTheme} className="btn rounded-full p-2 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100" title="Toggle theme">
               {theme === 'dark' ? <SunMedium className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
-            <div className="hidden items-center gap-2 rounded-full border border-teal-100 bg-teal-50 px-3 py-1.5 text-teal-700 dark:border-teal-900/40 dark:bg-teal-950/40 dark:text-teal-200 sm:flex">
-              <Sparkles className="h-4 w-4" />
-              <span className="font-medium">AI workspace ready</span>
-            </div>
+            <Link to="/trust" className="hidden items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-emerald-700 transition-colors hover:bg-emerald-100 dark:border-emerald-900/40 dark:bg-emerald-950/40 dark:text-emerald-200 sm:flex">
+              <ShieldCheck className="h-4 w-4" />
+              <span className="font-medium">TrustAI Guardrails Active</span>
+            </Link>
             <span className="hidden text-slate-600 dark:text-slate-300 sm:inline">{user?.email}</span>
             <button className="btn rounded-full dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100" onClick={signOut} title="Log out"><LogOut className="h-4 w-4" /></button>
           </div>
         </div>
       </header>
       <main className="mx-auto max-w-7xl px-5 py-6 lg:px-6">
+        <div className="mb-4 flex gap-2 md:hidden">
+          <NavLink to="/" className="btn flex-1 text-xs">Dashboard</NavLink>
+          <NavLink to="/workspaces" className="btn flex-1 text-xs">Workspaces</NavLink>
+          <NavLink to="/trust" className="btn flex-1 text-xs">Trust &amp; Safety</NavLink>
+        </div>
         <Outlet />
       </main>
     </div>

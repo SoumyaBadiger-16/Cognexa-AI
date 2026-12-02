@@ -8,6 +8,7 @@ import { DashboardPage } from './pages/DashboardPage.jsx';
 import { WorkspacesPage } from './pages/WorkspacesPage.jsx';
 import { WorkspaceDetailPage } from './pages/WorkspaceDetailPage.jsx';
 import { RunDetailPage } from './pages/RunDetailPage.jsx';
+import { TrustCenterPage } from './pages/TrustCenterPage.jsx';
 
 export const router = createBrowserRouter([
   { path: '/login', element: <LoginPage /> },
@@ -20,7 +21,8 @@ export const router = createBrowserRouter([
         { path: '/', element: <DashboardPage /> },
         { path: '/workspaces', element: <WorkspacesPage /> },
         { path: '/workspaces/:workspaceId', element: <WorkspaceDetailPage /> },
-        { path: '/runs/:runId', element: <RunDetailPage /> }
+        { path: '/runs/:runId', element: <RunDetailPage /> },
+        { path: '/trust', element: <TrustCenterPage /> }
       ]
     }]
   }

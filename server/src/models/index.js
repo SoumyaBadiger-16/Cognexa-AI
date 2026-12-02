@@ -28,6 +28,7 @@ export const Document = mongoose.model('Document', new mongoose.Schema({
   summary: String,
   pageCount: Number,
   metadata: Object,
+  guardrailPolicy: Object,
   processingError: String
 }, base));
 
@@ -54,7 +55,8 @@ export const ChatMessage = mongoose.model('ChatMessage', new mongoose.Schema({
   threadId: String,
   role: String,
   content: String,
-  citations: [Object]
+  citations: [Object],
+  trust: Object
 }, base));
 
 export const WorkflowRun = mongoose.model('WorkflowRun', new mongoose.Schema({
@@ -67,7 +69,41 @@ export const WorkflowRun = mongoose.model('WorkflowRun', new mongoose.Schema({
   output: Object,
   citations: [Object],
   evaluation: Object,
+  trust: Object,
   trace: [Object]
+}, base));
+
+export const TrustLog = mongoose.model('TrustLog', new mongoose.Schema({
+  userId: String,
+  workspaceId: String,
+  runId: String,
+  source: String,
+  question: String,
+  rawAnswer: String,
+  finalAnswer: String,
+  approved: Boolean,
+  blockedBy: String,
+  reason: String,
+  groundedness: Number,
+  trustScore: Number,
+  piiFindings: [Object],
+  injectionFindings: [Object],
+  claimAnalysis: Object,
+  contexts: [Object],
+  stageTimings: Object,
+  latencyMs: Number
+}, base));
+
+export const EvalRun = mongoose.model('EvalRun', new mongoose.Schema({
+  mode: String,
+  label: String,
+  runAt: String,
+  durationMs: Number,
+  totalItems: Number,
+  summary: Object,
+  gateChecks: [Object],
+  categories: Object,
+  items: [Object]
 }, base));
 
 export const models = {
@@ -77,5 +113,7 @@ export const models = {
   document_chunks: DocumentChunk,
   chat_threads: ChatThread,
   chat_messages: ChatMessage,
-  workflow_runs: WorkflowRun
+  workflow_runs: WorkflowRun,
+  trust_logs: TrustLog,
+  eval_runs: EvalRun
 };

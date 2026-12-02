@@ -11,20 +11,21 @@ export async function listMessages(req, res) {
 }
 
 export async function askWorkspace(req, res) {
-  const { question, threadId } = req.body;
+  const { question, threadId, documentIds = [] } = req.body;
   if (!question) throw httpError(400, 'Question is required');
   let thread = threadId ? await repository.getById('chat_threads', threadId) : null;
   if (!thread) thread = await repository.create('chat_threads', { userId: req.user.id, workspaceId: req.params.workspaceId, title: question.slice(0, 60) });
   const finalThreadId = thread.id || String(thread._id);
   await repository.create('chat_messages', { userId: req.user.id, workspaceId: req.params.workspaceId, threadId: finalThreadId, role: 'user', content: question, citations: [] });
-  const run = await runWorkflow({ userId: req.user.id, workspaceId: req.params.workspaceId, type: 'ask', input: { question, threadId: finalThreadId }, title: question });
+  const run = await runWorkflow({ userId: req.user.id, workspaceId: req.params.workspaceId, type: 'ask', input: { question, threadId: finalThreadId, documentIds }, title: question });
   const message = await repository.create('chat_messages', {
     userId: req.user.id,
     workspaceId: req.params.workspaceId,
     threadId: finalThreadId,
     role: 'assistant',
     content: run.output?.answer || '',
-    citations: run.citations || []
+    citations: run.citations || [],
+    trust: run.trust || null
   });
   res.status(201).json({ thread, message, run });
 }

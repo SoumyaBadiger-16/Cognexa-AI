@@ -67,8 +67,16 @@ export async function saveUpload(userId, workspaceId, file) {
     summary: '',
     pageCount: 0,
     metadata: {},
+    guardrailPolicy: {
+      protectionLevel: 'standard',
+      preventFullDump: true,
+      maskCitations: false,
+      piiMode: 'block',
+      maxExcerptChars: 320,
+      groundednessThreshold: 0.7
+    },
     processingError: ''
   });
-  ingestDocument(document.id || String(document._id));
-  return document;
+  const ingested = await ingestDocument(document.id || String(document._id));
+  return ingested || document;
 }

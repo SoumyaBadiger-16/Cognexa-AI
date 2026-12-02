@@ -2,7 +2,7 @@ import mongoose from 'mongoose';
 import { models } from '../models/index.js';
 import { env } from '../config/env.js';
 
-const collections = ['users', 'workspaces', 'documents', 'document_chunks', 'chat_threads', 'chat_messages', 'workflow_runs'];
+const collections = ['users', 'workspaces', 'documents', 'document_chunks', 'chat_threads', 'chat_messages', 'workflow_runs', 'trust_logs', 'eval_runs'];
 const memory = Object.fromEntries(collections.map((name) => [name, []]));
 let mode = 'memory';
 

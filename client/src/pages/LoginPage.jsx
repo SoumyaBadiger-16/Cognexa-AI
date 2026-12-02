@@ -36,9 +36,9 @@ export function LoginPage() {
           <h1 className="text-4xl font-semibold tracking-tight text-slate-900 sm:text-5xl">Welcome back to Cognexa AI</h1>
           <p className="mt-3 max-w-xl text-lg text-slate-600">Organize documents, automate insight-rich workflows, and keep momentum on every project.</p>
           <ul className="mt-6 space-y-3 text-sm text-slate-600">
-            <li className="flex items-center gap-2"><span className="flex h-6 w-6 items-center justify-center rounded-full bg-teal-100 text-teal-700">✓</span>Instant workspace visibility</li>
-            <li className="flex items-center gap-2"><span className="flex h-6 w-6 items-center justify-center rounded-full bg-teal-100 text-teal-700">✓</span>Clear, guided automation flow</li>
-            <li className="flex items-center gap-2"><span className="flex h-6 w-6 items-center justify-center rounded-full bg-teal-100 text-teal-700">✓</span>Built for fast-moving teams</li>
+            <li className="flex items-center gap-2"><span className="flex h-6 w-6 items-center justify-center rounded-full bg-teal-100 text-teal-700">✓</span>Zero-trust input &amp; PII guardrails</li>
+            <li className="flex items-center gap-2"><span className="flex h-6 w-6 items-center justify-center rounded-full bg-teal-100 text-teal-700">✓</span>Sentence-level claim verification &amp; citations</li>
+            <li className="flex items-center gap-2"><span className="flex h-6 w-6 items-center justify-center rounded-full bg-teal-100 text-teal-700">✓</span>40-item golden benchmark &amp; audit trace</li>
           </ul>
         </div>
         <form onSubmit={handleSubmit(submit)} className="card w-full max-w-md p-6 shadow-2xl shadow-slate-200/70">
