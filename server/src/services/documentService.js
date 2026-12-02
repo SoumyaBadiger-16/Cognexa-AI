@@ -1,8 +1,15 @@
+import os from 'os';
 import path from 'path';
 import fs from 'fs/promises';
 import { repository } from './repository.js';
 import { cleanText, chunkText, extractText, summarizeText } from './textService.js';
 import { embed } from './ollamaService.js';
+
+function getUploadsRoot() {
+  return process.env.VERCEL
+    ? path.join(os.tmpdir(), 'cognexa-uploads')
+    : path.join(process.cwd(), 'uploads');
+}
 
 export function fileTypeFromMime(mime = '', name = '') {
   const ext = path.extname(name).toLowerCase();
@@ -20,7 +27,7 @@ export async function ingestDocument(documentId) {
   if (!doc) return null;
   await repository.updateById('documents', documentId, { status: 'processing', processingError: '' });
   try {
-    const filePath = path.join(process.cwd(), 'uploads', doc.userId, doc.workspaceId, doc.storedName);
+    const filePath = path.join(getUploadsRoot(), doc.userId, doc.workspaceId, doc.storedName);
     const extractedText = cleanText(await extractText(filePath, doc.fileType));
     if (extractedText.length < 10) throw new Error('No readable text could be extracted');
     await repository.deleteWhere('document_chunks', { documentId });
@@ -49,9 +56,9 @@ export async function ingestDocument(documentId) {
 }
 
 export async function saveUpload(userId, workspaceId, file) {
-  await fs.mkdir(path.join(process.cwd(), 'uploads', userId, workspaceId), { recursive: true });
+  await fs.mkdir(path.join(getUploadsRoot(), userId, workspaceId), { recursive: true });
   const storedName = `${Date.now()}-${file.originalname.replace(/[^\w.-]/g, '_')}`;
-  const destination = path.join(process.cwd(), 'uploads', userId, workspaceId, storedName);
+  const destination = path.join(getUploadsRoot(), userId, workspaceId, storedName);
   await fs.rename(file.path, destination);
   const fileType = fileTypeFromMime(file.mimetype, file.originalname);
   const document = await repository.create('documents', {

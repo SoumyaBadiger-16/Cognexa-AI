@@ -3,8 +3,24 @@ import cors from 'cors';
 import { env } from './config/env.js';
 import { router } from './routes/index.js';
 import { errorMiddleware, notFound } from './middleware/errorMiddleware.js';
+import { initRepository } from './services/repository.js';
+import { seedDemoData } from './data/seed.js';
 
 export const app = express();
+
+let initPromise = null;
+export function ensureBackendReady() {
+  if (!initPromise) {
+    initPromise = (async () => {
+      await initRepository();
+      await seedDemoData();
+    })().catch((err) => {
+      initPromise = null;
+      throw err;
+    });
+  }
+  return initPromise;
+}
 
 const allowedOrigins = new Set([
   env.clientUrl,
@@ -22,6 +38,16 @@ app.use(cors({
   credentials: true
 }));
 app.use(express.json({ limit: '2mb' }));
+app.use(async (req, res, next) => {
+  try {
+    await ensureBackendReady();
+    next();
+  } catch (err) {
+    next(err);
+  }
+});
 app.use('/api', router);
 app.use(notFound);
 app.use(errorMiddleware);
+
+export default app;
