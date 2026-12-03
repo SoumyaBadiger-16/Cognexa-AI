@@ -16,7 +16,7 @@ Transforming Documents into Intelligent Decisions with AI
 </p>
 
 🌐 **Live Demo:** ## Live deploy link
-- https://client-three-tau-50.vercel.app
+- https://cognexa-ai-red.vercel.app/login
 - https://client-lr6v4jx0z-badigersoumya16-1714s-projects.vercel.app
 
 ⭐ **If you like this project, don't forget to Star this repository!**
